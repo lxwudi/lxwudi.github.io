@@ -100,6 +100,58 @@
             <details><summary><span class="lang-zh">研究细节</span><span class="lang-en" lang="en">Research details</span><span class="details-icon" aria-hidden="true">+</span></summary><div class="details-body"><p class="lang-zh">融合 Log-Mel 声学特征与冻结的 Whisper large-v3 表征，通过能量引导稀疏门控（EGSG）调节特征响应。采用变分贝叶斯建模与蒙特卡洛采样估计预测分布，并以折外温度缩放校准置信度。</p><p class="lang-en" lang="en">Log-Mel acoustic features are fused with frozen Whisper large-v3 representations. Energy-guided sparse gating (EGSG) modulates feature responses, while variational Bayesian modeling and Monte Carlo sampling estimate predictive distributions. Out-of-fold temperature scaling calibrates confidence.</p><p class="metric-context lang-zh">在 CASIA、EMODB、IEMOCAP 和 SAVEE 上进行语句级五折交叉验证。参数量仅计入下游可训练模型，不包含冻结的 Whisper 编码器。</p><p class="metric-context lang-en" lang="en">Evaluated with utterance-level five-fold cross-validation on CASIA, EMODB, IEMOCAP, and SAVEE. The parameter count excludes the frozen Whisper encoder.</p></div></details>
           </div>
         </article>
+        <article id="pivotdraft" class="publication" data-status="preprint">
+          <div class="publication-aside">
+            <span class="paper-number">02</span><span class="paper-acronym">PivotDraft</span><span class="paper-area">LLM INFERENCE</span>
+            <svg class="tree-diagram" viewBox="0 0 160 112" fill="none" aria-hidden="true">
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 60 37 28 64 12M37 28 64 44M10 60 37 85 64 100M37 85 64 68" stroke="#b1c2e8" stroke-width="1.5"/>
+                <path d="M90 44 118 68 146 87M118 68 146 54M118 22 146 36" stroke="#92ace8" stroke-width="1.5"/>
+                <path d="M10 60 37 28 64 44" stroke="#385cca" stroke-width="2.5"/>
+                <path d="M64 44H90" stroke="#385cca" stroke-width="2" stroke-dasharray="3 4"/>
+                <path d="M90 44 118 22 146 9" stroke="#385cca" stroke-width="2.5"/>
+              </g>
+              <g fill="#e3ebff" stroke="#99afe0">
+                <circle cx="37" cy="85" r="5"/><circle cx="64" cy="12" r="5"/>
+                <circle cx="64" cy="68" r="5"/><circle cx="64" cy="100" r="5"/>
+                <circle cx="118" cy="68" r="5"/><circle cx="146" cy="36" r="5"/>
+                <circle cx="146" cy="54" r="5"/><circle cx="146" cy="87" r="5"/>
+              </g>
+              <g fill="#385cca">
+                <circle cx="10" cy="60" r="5"/><circle cx="37" cy="28" r="5"/><circle cx="64" cy="44" r="5"/>
+                <circle cx="90" cy="44" r="10" fill="#edf2fc" stroke="#385cca" stroke-width="1.5"/>
+                <circle cx="90" cy="44" r="5"/><circle cx="118" cy="22" r="5"/><circle cx="146" cy="9" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="publication-content">
+            <div class="paper-meta"><span class="venue-tag">arXiv</span><span class="status-label"><span class="lang-zh">预印本 · 第一作者</span><span class="lang-en" lang="en">Preprint · First author</span></span></div>
+            <h3>PivotDraft: Redrafting Beyond the First Tree in Speculative Decoding</h3>
+            <p class="paper-authors"><strong>Lingxiao Fu</strong>, Tianci Meng, Wenji Wang, Haoyu Li, Xiaotong Ji, Rui Zhai, Ke Lu <span>· 2026</span></p>
+            <p class="paper-summary">
+              <span class="lang-zh">PivotDraft 用 FP8 代理模型预判解码路径，再沿这条路径扩展草稿树，让目标模型在一轮内验证更长的候选序列。</span>
+              <span class="lang-en" lang="en">An FP8 proxy predicts where a decoding path will end. The drafter then extends that path, letting the target model accept tokens beyond the original draft tree in a single verification pass.</span>
+            </p>
+            <div class="paper-metrics">
+              <span><strong>7.54–13.07×</strong><span class="lang-zh">相对 BF16 自回归解码的端到端加速比</span><span class="lang-en" lang="en">End-to-end speedup over BF16 autoregressive decoding</span></span>
+              <span><strong>+9.28–13.87%</strong><span class="lang-zh">相对最快 Domino 树的吞吐量提升</span><span class="lang-en" lang="en">Throughput gain over the fastest Domino tree</span></span>
+            </div>
+            <p class="metric-context"><span class="lang-zh">Qwen3-4B 和 Qwen3-8B，单张 RTX 4080 SUPER，每次处理一个请求。</span><span class="lang-en" lang="en">Qwen3-4B and Qwen3-8B on one RTX 4080 SUPER, one request at a time.</span></p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2612.18073" target="_blank" rel="noopener noreferrer">arXiv:2612.18073 ↗</a>
+              <a href="https://arxiv.org/pdf/2612.18073" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+            </div>
+            <details>
+              <summary><span class="lang-zh">研究细节</span><span class="lang-en" lang="en">Research details</span><span class="details-icon" aria-hidden="true">+</span></summary>
+              <div class="details-body">
+                <p class="lang-zh">FP8 代理模型直接读取目标模型已确认前缀的 KV 缓存，预测的终点可以落在初始草稿树之外。草稿模型从该位置并行生成新的分支，再由 BF16 目标模型统一验证。</p>
+                <p class="lang-en" lang="en">The FP8 proxy reads the target model’s KV cache for the confirmed prefix. Its predicted endpoint can lie outside the initial tree. The drafter generates new branches in parallel from that point, and the BF16 target verifies the expanded tree.</p>
+                <p class="metric-context lang-zh">测试覆盖 5 个数据集的 480 条提示，分别采用贪心解码和温度为 1 的采样。两种模型在两种解码方式下，每轮验证平均输出 16.75–19.57 个 token。</p>
+                <p class="metric-context lang-en" lang="en">We tested 480 prompts from five datasets with greedy decoding and sampling at temperature 1. Across the four model and decoding combinations, each verification pass produced 16.75–19.57 tokens on average.</p>
+              </div>
+            </details>
+          </div>
+        </article>
       </div>
     </section>
 
